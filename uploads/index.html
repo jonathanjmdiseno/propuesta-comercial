@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diseño gráfico, edición audiovisual e inteligencia artificial para marcas con intención." />
+  <title>Diseño Gráfico & Edición Audiovisual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============================================================
+       ESTRUCTURA FIJA — normalmente no necesitas editar esta zona.
+       Todo el contenido editable está concentrado en CONTENT, abajo.
+  ============================================================ -->
+  <nav class="nav" id="navbar" aria-label="Navegación principal">
+    <div class="nav__container">
+      <a href="#hero" class="nav__logo" data-brand></a>
+      <ul class="nav__links" id="desktopNav"></ul>
+      <button class="nav__burger" id="burger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <ul id="mobileNav"></ul>
+  </div>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero__noise" aria-hidden="true"></div>
+      <div class="hero__container">
+        <div class="hero__badge"><span class="hero__badge-dot" aria-hidden="true"></span><span data-content="hero.badge"></span></div>
+        <h1 class="hero__title" data-hero-title></h1>
+        <p class="hero__subtitle" data-content="hero.subtitle"></p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" data-catalog-open type="button" data-content="hero.primaryCta"></button>
+          <a href="#ala-carta" class="btn btn--ghost" data-content="hero.secondaryCta"></a>
+        </div>
+        <div class="hero__stats" id="heroStats"></div>
+      </div>
+      <div class="hero__scroll-indicator" aria-hidden="true"><span>scroll</span><div class="hero__scroll-line"></div></div>
+    </section>
+
+    <section class="servicios" id="servicios">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <p class="section-label" data-content="sections.services.label"></p>
+          <h2 class="section-title" data-content="sections.services.title"></h2>
+        </div>
+        <div class="servicios__grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="paquetes" id="paquetes">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <p class="section-label" data-content="sections.packages.label"></p>
+          <h2 class="section-title" data-content="sections.packages.title"></h2>
+        </div>
+        <div class="paquetes__grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <section class="ala-carta" id="ala-carta">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <p class="section-label" data-content="sections.custom.label"></p>
+          <h2 class="section-title" data-content="sections.custom.title"></h2>
+          <p class="section-subtitle" data-content="sections.custom.subtitle"></p>
+        </div>
+
+        <div class="wizard">
+          <div class="wizard__progress" aria-label="Progreso del formulario"><div class="wizard__progress-bar" id="progressBar"></div></div>
+          <div class="wizard__steps-indicator" aria-label="Pasos del formulario">
+            <div class="wizard__step-dot active" data-step="1"><span>1</span><p>Área</p></div>
+            <div class="wizard__step-line"></div>
+            <div class="wizard__step-dot" data-step="2"><span>2</span><p>Servicios</p></div>
+            <div class="wizard__step-line"></div>
+            <div class="wizard__step-dot" data-step="3"><span>3</span><p>Resumen</p></div>
+          </div>
+
+          <div class="wizard__panel active" id="step1">
+            <h3 class="wizard__panel-title">¿En qué área necesitas apoyo?</h3>
+            <p class="wizard__panel-sub">Puedes seleccionar más de una.</p>
+            <div class="wizard__areas" id="areasContainer"></div>
+            <button class="btn btn--primary" id="step1Next" type="button">Continuar →</button>
+          </div>
+
+          <div class="wizard__panel" id="step2">
+            <h3 class="wizard__panel-title">¿Qué servicios específicos necesitas?</h3>
+            <p class="wizard__panel-sub">Añade los ítems que apliquen a tu proyecto.</p>
+            <div class="wizard__services" id="servicesContainer"></div>
+            <div class="wizard__nav">
+              <button class="btn btn--ghost" id="step2Back" type="button">← Volver</button>
+              <button class="btn btn--primary" id="step2Next" type="button">Ver resumen →</button>
+            </div>
+          </div>
+
+          <div class="wizard__panel" id="step3">
+            <h3 class="wizard__panel-title">Tu selección</h3>
+            <p class="wizard__panel-sub">Revisa tu pedido y envíalo directamente por WhatsApp.</p>
+            <div class="wizard__summary" id="summaryBox"></div>
+            <div class="wizard__nav">
+              <button class="btn btn--ghost" id="step3Back" type="button">← Editar</button>
+              <a href="#" id="whatsappCTA" target="_blank" rel="noopener" class="btn btn--whatsapp">
+                <span aria-hidden="true">✆</span> Enviar por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metodologia" id="metodologia">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <p class="section-label" data-content="sections.process.label"></p>
+          <h2 class="section-title" data-content="sections.process.title"></h2>
+        </div>
+        <div class="metodologia__timeline" id="processTimeline"></div>
+      </div>
+    </section>
+
+    <section class="herramientas" aria-label="Herramientas de la industria">
+      <div class="container"><p class="herramientas__label">Herramientas de la industria</p></div>
+      <div class="herramientas__track"><div class="herramientas__list" id="toolsList"></div></div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="container">
+        <div class="contacto__inner">
+          <div class="contacto__content animate-on-scroll">
+            <p class="section-label" data-content="sections.contact.label"></p>
+            <h2 class="contacto__title" data-contact-title></h2>
+            <p class="contacto__text" data-content="contact.text"></p>
+            <a class="btn btn--whatsapp btn--large" data-contact-link target="_blank" rel="noopener"><span aria-hidden="true">✆</span><span data-content="contact.cta"></span></a>
+          </div>
+          <div class="contacto__card animate-on-scroll">
+            <div class="contacto__card-dot" aria-hidden="true"></div>
+            <p class="contacto__card-label" data-content="contact.availability"></p>
+            <p class="contacto__card-number" data-content="contact.phoneDisplay"></p>
+            <div class="contacto__card-divider"></div>
+            <div class="contacto__card-tags" id="contactTags"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CATÁLOGO A PANTALLA COMPLETA -->
+  <div class="catalog-overlay" id="catalogOverlay" role="dialog" aria-modal="true" aria-labelledby="catalogTitle" aria-hidden="true">
+    <div class="catalog-overlay__panel">
+      <div class="catalog-overlay__topbar">
+        <a href="#hero" class="nav__logo" data-catalog-brand></a>
+        <button class="catalog-overlay__close" id="catalogClose" type="button" aria-label="Cerrar catálogo">×</button>
+      </div>
+      <div class="container catalog-overlay__container">
+        <p class="section-label">06 — Catálogo</p>
+        <h2 class="section-title" id="catalogTitle" data-content="catalog.title"></h2>
+        <p class="section-subtitle catalog-overlay__intro" data-content="catalog.subtitle"></p>
+        <a href="precios.html" class="btn btn--outline catalog-overlay__catalog-link">Ver lista completa de precios →</a>
+
+        <div class="catalog__layout">
+          <div class="catalog__categories" id="catalogCategories" role="tablist" aria-label="Categorías de servicios"></div>
+          <div class="catalog__content" id="catalogContent"></div>
+        </div>
+
+        <div class="catalog__info-grid">
+          <article class="catalog-info-card">
+            <span class="catalog-info-card__number">01</span>
+            <h3 class="catalog-info-card__title">Cómo se entrega</h3>
+            <ul id="deliveryList"></ul>
+          </article>
+          <article class="catalog-info-card">
+            <span class="catalog-info-card__number">02</span>
+            <h3 class="catalog-info-card__title">Política de pago</h3>
+            <ul id="paymentList"></ul>
+          </article>
+          <article class="catalog-info-card">
+            <span class="catalog-info-card__number">03</span>
+            <h3 class="catalog-info-card__title">Plazos y revisiones</h3>
+            <ul id="timelineList"></ul>
+          </article>
+        </div>
+        <p class="catalog__note" id="catalogNote"></p>
+        <p class="catalog__sources" id="catalogSources"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__brand" data-footer-brand></p>
+        <p class="footer__copy" data-footer-copy></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
